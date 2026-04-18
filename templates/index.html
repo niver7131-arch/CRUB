@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Listado de personas</h1>  
+
+<a href="{{ url_for('nuevo') }}" class="btn btn-success mb-3">Nuevo registro</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Fecha Nac</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for persona in personas %}
+        <tr>
+            <td>{{ persona.id }}</td>
+            <td>{{ persona.nombre }}</td>
+            <td>{{ persona.telefono }}</td>
+            <td>{{ persona.fecha_nac }}</td>
+            <td class="d-flex gap-2">
+                <a href="{{ url_for('editar', id=persona.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('eliminar', id=persona.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este registro?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>    
+</table>
+
+{% if personas|length == 0 %}
+<div class="alert alert-info">No hay personas registradas</div>
+{% endif %}
+
+{% endblock %}
+
